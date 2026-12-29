@@ -38,9 +38,11 @@ Gamepads and on-screen touch sticks also work, but this build wasn't designed fo
 
 ## Run it locally
 
-The whole game is a single self-contained file, `web/index.html` (about 3 MB, no network requests). Serve it with:
+The whole game is a single self-contained file, `web/index.html` (about 3 MB, no network requests). It isn't kept in this repository, so build it first (Node 20+), then serve it:
 
 ```sh
+npm ci
+npm run build
 npx serve web
 # or
 python3 -m http.server -d web 8000
@@ -48,14 +50,7 @@ python3 -m http.server -d web 8000
 
 Then open the printed URL (for example http://localhost:8000). You need a browser with WebGL 2. Opening `web/index.html` directly from disk also works.
 
-To rebuild it from source (Node 20+):
-
-```sh
-npm ci
-npm run build
-```
-
-The build bundles `src/` with esbuild and inlines the four images in `src/media/`. It reproduces the shipped `web/index.html` byte for byte. `npm run test:all` runs the simulation tests (autopilot campaigns, contact speed, grading, the advisor, rain and more). The browser tests in `scripts/check-browser.sh` need Playwright's Chrome, and some write screenshots to `shots/`. The journal stories and their sources are in `src/content.js`.
+The build bundles `src/` with esbuild and inlines the four images in `src/media/`. `npm run test:all` runs the simulation tests (autopilot campaigns, contact speed, grading, the advisor, rain and more). The browser tests in `scripts/check-browser.sh` need Playwright's Chrome, and some write screenshots to `shots/`. The journal stories and their sources are in `src/content.js`.
 
 ## How it was made
 
